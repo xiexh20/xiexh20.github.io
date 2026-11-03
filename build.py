@@ -2,7 +2,6 @@ from pybtex.database.input import bibtex
 
 def get_personal_data():
     name = ["Xianghui", "Xie"]
-    email = "xiexh25@gmail.com"
     twitter = "Mi_Niemeyer"
     github = "m-niemeyer"
     linkedin = "michael-niemeyer"
@@ -15,7 +14,7 @@ def get_personal_data():
                 </p>
                 <p>For any inquiries or collaborations, feel free to reach out to me via mail!</p>
                 <p>
-                    <a href="#" onclick="revealEmail(this, 'xiexh25', 'gmail.com'); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
+                    <a href="#" onclick="revealEmail(this); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
                     <a href="https://x.com/XianghuiXie" target="_blank" style="margin-right: 5px"><i class="fab fa-twitter fa-lg"></i> Twitter</a>
                     <a href="https://scholar.google.com/citations?user=J3TVNXEAAAAJ&hl=en" target="_blank" style="margin-right: 5px"><i class="fa-solid fa-book"></i> Scholar</a>
                     <a href="https://github.com/xiexh20" target="_blank" style="margin-right: 5px"><i class="fab fa-github fa-lg"></i> Github</a>
@@ -215,7 +214,7 @@ def get_index_html():
                         </p>
                         <p>For any inquiries or collaborations, feel free to reach out to me via email!</p>
                         <p>
-                            <a href="#" onclick="revealEmail(this, 'xiexh25', 'gmail.com'); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
+                            <a href="#" onclick="revealEmail(this); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
                             <a href="https://x.com/XianghuiXie" target="_blank" style="margin-right: 5px"><i class="fab fa-twitter fa-lg"></i> Twitter</a>
                             <a href="https://scholar.google.com/citations?user=J3TVNXEAAAAJ&hl=en" target="_blank" style="margin-right: 5px"><i class="fa-solid fa-book"></i> Scholar</a>
                             <a href="https://github.com/xiexh20" target="_blank" style="margin-right: 5px"><i class="fab fa-github fa-lg"></i> Github</a>
@@ -341,12 +340,11 @@ def get_index_html():
       integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
       crossorigin="anonymous"></script>
     <script>
-      function revealEmail(link, user, domain) {{
-        var domainParts = domain.split('.');
-        var email = user + ' at ' + domainParts.join(' dot ');
-        link.innerHTML = '<i class="far fa-envelope-open fa-lg"></i> ' + email;
+      function revealEmail(link) {{
+        // Email is shown as an image (assets/img/email.png) so it never appears as text in the page source.
+        link.innerHTML = '<i class="far fa-envelope-open fa-lg"></i> <img src="assets/img/email.png" alt="email address" style="height: 1.4em; vertical-align: -0.35em;">';
         link.removeAttribute('href');
-        link.style.cursor = 'text';
+        link.style.cursor = 'default';
         link.style.textDecoration = 'none';
         link.style.color = 'inherit';
         link.onclick = null;
