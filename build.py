@@ -2,7 +2,7 @@ from pybtex.database.input import bibtex
 
 def get_personal_data():
     name = ["Xianghui", "Xie"]
-    email = "xxie@mpi-inf.mpg.de"
+    email = "xiexh25@gmail.com"
     twitter = "Mi_Niemeyer"
     github = "m-niemeyer"
     linkedin = "michael-niemeyer"
@@ -15,7 +15,7 @@ def get_personal_data():
                 </p>
                 <p>For any inquiries or collaborations, feel free to reach out to me via mail!</p>
                 <p>
-                    <a href="#" onclick="revealEmail(this, 'xxie', 'mpi-inf.mpg.de'); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
+                    <a href="#" onclick="revealEmail(this, 'xiexh25', 'gmail.com'); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
                     <a href="https://x.com/XianghuiXie" target="_blank" style="margin-right: 5px"><i class="fab fa-twitter fa-lg"></i> Twitter</a>
                     <a href="https://scholar.google.com/citations?user=J3TVNXEAAAAJ&hl=en" target="_blank" style="margin-right: 5px"><i class="fa-solid fa-book"></i> Scholar</a>
                     <a href="https://github.com/xiexh20" target="_blank" style="margin-right: 5px"><i class="fab fa-github fa-lg"></i> Github</a>
@@ -215,7 +215,7 @@ def get_index_html():
                         </p>
                         <p>For any inquiries or collaborations, feel free to reach out to me via email!</p>
                         <p>
-                            <a href="#" onclick="revealEmail(this, 'xxie', 'mpi-inf.mpg.de'); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
+                            <a href="#" onclick="revealEmail(this, 'xiexh25', 'gmail.com'); return false;" style="margin-right: 5px"><i class="far fa-envelope-open fa-lg"></i> Mail</a>
                             <a href="https://x.com/XianghuiXie" target="_blank" style="margin-right: 5px"><i class="fab fa-twitter fa-lg"></i> Twitter</a>
                             <a href="https://scholar.google.com/citations?user=J3TVNXEAAAAJ&hl=en" target="_blank" style="margin-right: 5px"><i class="fa-solid fa-book"></i> Scholar</a>
                             <a href="https://github.com/xiexh20" target="_blank" style="margin-right: 5px"><i class="fab fa-github fa-lg"></i> Github</a>
