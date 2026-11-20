@@ -62,6 +62,9 @@ def get_author_dict():
         "Chuqiao Li": "https://coral79.github.io/",
         "Yong Cao": "https://yongcaoplus.github.io/",
         "Andreas Geiger": "https://www.cvlibs.net/",
+        "Niklas Berndt": "https://virtualhumans.mpi-inf.mpg.de/people/Berndt.html",
+        "Enes Duran": "https://virtualhumans.mpi-inf.mpg.de/people/Duran.html",
+        "Yixiao Wang": "https://yixiaowang7.github.io/",
         }
 
 def generate_person_html(persons, connection=", ", make_bold=True, make_bold_name='Xianghui Xie', add_links=True):
@@ -201,14 +204,14 @@ def get_index_html():
             <div class="col-md-10">
                 <div class="row" style="margin-top: 3em;">
                     <div class="col-sm-12" style="margin-bottom: 1em;">
-                        <h3 class="display-4" style="text-align: center;"><span style="font-weight: bold;">{name[0]}</span> {name[1]}</h3>
+                        <h3 class="display-4" style="text-align: center;"><span style="font-weight: bold;">{name[0]}</span> {name[1]} <span style="color: #6c757d;">谢祥辉</span></h3>
                         </div>
                     <br>
                     <div class="row">
                     <div class="col-md-9">
                         <p style="text-align: justify;">
                             I am a PhD student at the <a href="https://virtualhumans.mpi-inf.mpg.de/" target="_blank">Real Virtual Humans</a> group at <a href="https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning" target="_blank">Max Planck Institute for Informatics</a> and
-                            <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/fachbereich/" target="_blank">University of T&uuml;ebingen</a> under supervision of <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html" target="_blank">Prof. Dr. Gerard Pons-Moll</a>.
+                            <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/fachbereich/" target="_blank">University of T&uuml;bingen</a> under supervision of <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html" target="_blank">Prof. Dr. Gerard Pons-Moll</a>.
                             I also work closely with <a href="https://janericlenssen.github.io/">Prof. Dr. Jan Eric Lessen</a>. I am interested in 3D computer vision, generative models, especially in accurate reconstruction/tracking and realistic synthesis of humans and objects. 
                             My research goal is to create digital humans that behave like real humans and empower them with intelligence to finish daily tasks as humans do. My PhD has been funded by Amazon-MPI fellowship and NVIDIA fellowship finalist. Previously I obtained my MSc from Saarland University and BSc from KU Leuven.
                         </p>
