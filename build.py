@@ -142,7 +142,8 @@ def get_talk_entry(entry_key, entry):
     s += f"""<img src="{entry.fields['img']}" class="img-fluid img-thumbnail" alt="Project image">"""
     s += """</div><div class="col-sm-9">"""
     s += f"""{entry.fields['title']}<br>"""
-    s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+    date = f"{entry.fields['month']} {entry.fields['year']}" if 'month' in entry.fields else entry.fields['year']
+    s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {date} <br>"""
 
     artefacts = {'slides': 'Slides', 'video': 'Recording'}
     i = 0
