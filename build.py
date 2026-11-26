@@ -65,9 +65,11 @@ def get_author_dict():
         "Niklas Berndt": "https://virtualhumans.mpi-inf.mpg.de/people/Berndt.html",
         "Enes Duran": "https://virtualhumans.mpi-inf.mpg.de/people/Duran.html",
         "Yixiao Wang": "https://yixiaowang7.github.io/",
+        "Semin Kim": "https://mmai.yonsei.ac.kr/members/Semin_Kim/",
+        "Jongyoo Kim": "https://mmai.yonsei.ac.kr/members/Jongyoo_Kim/",
         }
 
-def generate_person_html(persons, connection=", ", make_bold=True, make_bold_name='Xianghui Xie', add_links=True):
+def generate_person_html(persons, connection=", ", make_bold=True, make_bold_name='Xianghui Xie', add_links=True, corresponding_authors=()):
     links = get_author_dict() if add_links else {}
     s = ""
     for i, p in enumerate(persons):
@@ -76,6 +78,7 @@ def generate_person_html(persons, connection=", ", make_bold=True, make_bold_nam
             if string_part_i != "":
                 string_part_i += " "
             string_part_i += name_part_i
+        person_name = string_part_i
         # if "Jan" in string_part_i:
         #     breakpoint()
         if string_part_i in links.keys():
@@ -90,6 +93,9 @@ def generate_person_html(persons, connection=", ", make_bold=True, make_bold_nam
             end = html_string.rfind('<')
             text = html_string[start:end]
             string_part_i = f'<span style="font-weight: bold";>{text}</span>'
+
+        if person_name in corresponding_authors:
+            string_part_i += ' <sup title="Corresponding author" aria-label="Corresponding author"><i class="far fa-envelope"></i></sup>'
             
         if p != persons[-1]:
             string_part_i += connection
@@ -111,8 +117,14 @@ def get_paper_entry(entry_key, entry):
     else:
         s += f"""<a href="{entry.fields['website']}" target="_blank">{entry.fields['title']}</a> <br>"""
 
-    s += f"""{generate_person_html(entry.persons['author'])} <br>"""
+    corresponding_authors = {
+        name.strip() for name in entry.fields.get('corresponding', '').split(' and ') if name.strip()
+    }
+    s += f"""{generate_person_html(entry.persons['author'], corresponding_authors=corresponding_authors)} <br>"""
     s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+
+    if corresponding_authors:
+        s += """<span style="font-style: normal;"><i class="far fa-envelope"></i> Corresponding author</span><br>"""
 
     if 'note' in entry.fields.keys():
         s += f"""<span style="font-style: normal;">{entry.fields['note']}</span><br>"""
