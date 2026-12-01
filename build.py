@@ -7,8 +7,8 @@ def get_personal_data():
     linkedin = "michael-niemeyer"
     bio_text = f"""
                 <p>
-                    I am a PhD student at the <a href="https://virtualhumans.mpi-inf.mpg.de/" target="_blank">Real Virtual Humans</a> group at <a href="https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning" target="_blank">Max Planck Institute for Informatics</a> and
-					<a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/fachbereich/" target="_blank">University of Tuebingen</a> under supervision of <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html" target="_blank">Prof. Dr. Gerard Pons-Moll</a>.
+                    I earned my PhD from the <a href="https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning" target="_blank">Max Planck Institute for Informatics</a> and
+					<a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/fachbereich/" target="_blank">University of T&uuml;bingen</a> under the supervision of <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html" target="_blank">Prof. Dr. Gerard Pons-Moll</a>.
 					I also work closely with <a href="https://janericlenssen.github.io/">Jan Eric Lessen</a>. I am interested in 3D computer vision, generative models, especially in accurate reconstruction/tracking and realistic synthesis of humans and objects.
                     
                 </p>
@@ -108,6 +108,7 @@ def generate_person_html(persons, connection=", ", make_bold=True, make_bold_nam
     return s
 
 def get_paper_entry(entry_key, entry):
+    is_thesis = entry.type.lower() == 'phdthesis'
     s = """<div style="margin-bottom: 3em;"> <div class="row"><div class="col-sm-3">"""
     s += f"""<img src="{entry.fields['image']}" class="img-fluid img-thumbnail" alt="Project image">"""
     s += """</div><div class="col-sm-9">"""
@@ -121,7 +122,8 @@ def get_paper_entry(entry_key, entry):
         name.strip() for name in entry.fields.get('corresponding', '').split(' and ') if name.strip()
     }
     s += f"""{generate_person_html(entry.persons['author'], corresponding_authors=corresponding_authors)} <br>"""
-    s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+    venue = f"PhD thesis, {entry.fields['school']}" if is_thesis else entry.fields['booktitle']
+    s += f"""<span style="font-style: italic;">{venue}</span>, {entry.fields['year']} <br>"""
 
     if corresponding_authors:
         s += """<span style="font-style: normal;"><i class="far fa-envelope"></i> Corresponding author</span><br>"""
@@ -129,7 +131,14 @@ def get_paper_entry(entry_key, entry):
     if 'note' in entry.fields.keys():
         s += f"""<span style="font-style: normal;">{entry.fields['note']}</span><br>"""
 
-    artefacts = {'website': 'Project Page', 'pdf': 'Paper', 'supp': 'Supplemental', 'video': 'Video', 'poster': 'Poster', 'code': 'Code'}
+    artefacts = {
+        'website': 'Repository' if is_thesis else 'Project Page',
+        'pdf': 'Thesis' if is_thesis else 'Paper',
+        'supp': 'Supplemental',
+        'video': 'Video',
+        'poster': 'Poster',
+        'code': 'Code',
+    }
     i = 0
     for (k, v) in artefacts.items():
         if k in entry.fields.keys():
@@ -140,9 +149,11 @@ def get_paper_entry(entry_key, entry):
         else:
             print(f'[{entry_key}] Warning: Field {k} missing!')
 
-    cite = "<pre><code>@InProceedings{" + f"{entry_key}, \n"
+    cite_type = 'PhdThesis' if is_thesis else 'InProceedings'
+    cite = f"<pre><code>@{cite_type}" + "{" + f"{entry_key}, \n"
     cite += "\tauthor = {" + f"{generate_person_html(entry.persons['author'], make_bold=False, add_links=False, connection=' and ')}" + "}, \n"
-    for entr in ['title', 'booktitle', 'year']:
+    cite_fields = ['title', 'school', 'address', 'month', 'year', 'url', 'urn'] if is_thesis else ['title', 'booktitle', 'year']
+    for entr in cite_fields:
         cite += f"\t{entr} = " + "{" + f"{entry.fields[entr]}" + "}, \n"
     cite += """}</pre></code>"""
     s += " /" + f"""<button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse{entry_key}" aria-expanded="false" aria-controls="collapseExample" style="margin-left: -6px; margin-top: -2px;">Expand bibtex</button><div class="collapse" id="collapse{entry_key}"><div class="card card-body">{cite}</div></div>"""
@@ -223,10 +234,10 @@ def get_index_html():
                     <div class="row">
                     <div class="col-md-9">
                         <p style="text-align: justify;">
-                            I am a PhD student at the <a href="https://virtualhumans.mpi-inf.mpg.de/" target="_blank">Real Virtual Humans</a> group at <a href="https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning" target="_blank">Max Planck Institute for Informatics</a> and
-                            <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/fachbereich/" target="_blank">University of T&uuml;bingen</a> under supervision of <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html" target="_blank">Prof. Dr. Gerard Pons-Moll</a>.
+                            I earned my PhD from the <a href="https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning" target="_blank">Max Planck Institute for Informatics</a> and
+                            <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/fachbereich/" target="_blank">University of T&uuml;bingen</a> under the supervision of <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html" target="_blank">Prof. Dr. Gerard Pons-Moll</a>.
                             I also work closely with <a href="https://janericlenssen.github.io/">Prof. Dr. Jan Eric Lessen</a>. I am interested in 3D computer vision, generative models, especially in accurate reconstruction/tracking and realistic synthesis of humans and objects. 
-                            My research goal is to create digital humans that behave like real humans and empower them with intelligence to finish daily tasks as humans do. My PhD has been funded by Amazon-MPI fellowship and NVIDIA fellowship finalist. Previously I obtained my MSc from Saarland University and BSc from KU Leuven.
+                            My research goal is to create digital humans that behave like real humans and empower them with intelligence to finish daily tasks as humans do. My PhD was funded by an Amazon-MPI fellowship, and I was an NVIDIA Graduate Fellowship finalist. Previously I obtained my MSc from Saarland University and BSc from KU Leuven.
                         </p>
                         <p>For any inquiries or collaborations, feel free to reach out to me via email!</p>
                         <p>
@@ -247,6 +258,10 @@ def get_index_html():
                         <h4>News</h4>
                         <div style="margin-bottom: 2em;">
                             <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 0.5em;">
+                                    <span style="color: #6c757d; font-weight: bold; display: inline-block; width: 80px;">Nov 2026</span>
+                                    <span>Defended my PhD thesis! See the full thesis <a href="https://publikationen.uni-tuebingen.de/xmlui/handle/10900/185703" target="_blank">here</a>.</span>
+                                </li>
                                 <li style="margin-bottom: 0.5em;">
                                     <span style="color: #6c757d; font-weight: bold; display: inline-block; width: 80px;">Jun 2026</span>
                                     <span>ActionPlan accepted to ECCV'26! Checkout <a href="https://coral79.github.io/ActionPlan/" target="_blank">ActionPlan</a>.</span>
